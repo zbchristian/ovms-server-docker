@@ -9,6 +9,8 @@ services:
         context: ${OVMS_PATH:-.}
         dockerfile: dockerfile-ovms
     restart: unless-stopped
+    cap_drop:
+        - ALL
     volumes:
         - ${OVMS_PATH:-.}/conf:/usr/src/app/server/conf:ro
     ports:
